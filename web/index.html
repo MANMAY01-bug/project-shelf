@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Shelf</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">▤</div>
+      <div>
+        <h1>Project Shelf</h1>
+        <p class="sub" id="summary">scanning…</p>
+      </div>
+    </div>
+    <div class="controls">
+      <input id="root" type="text" spellcheck="false" autocomplete="off" aria-label="Projects folder">
+      <button id="rescan" class="btn">Rescan</button>
+      <select id="wsl" class="select" hidden aria-label="WSL distro"></select>
+      <select id="group" class="select" aria-label="Project group"></select>
+      <button id="groupStart" class="btn">Start group</button>
+      <button id="groupStop" class="btn ghost">Stop</button>
+      <button id="portsBtn" class="btn ghost">Ports</button>
+      <button id="startupBtn" class="btn ghost">Startup: ?</button>
+    </div>
+  </header>
+
+  <div id="error" class="error" hidden></div>
+
+  <main>
+    <div id="grid" class="grid"></div>
+    <div id="empty" class="empty" hidden>
+      <p>No projects found in this folder.</p>
+      <p class="hint">Point it at the folder where your repositories live, then press Rescan.</p>
+    </div>
+
+    <section class="bottom">
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Needs attention</h3>
+          <span class="panel-count" id="attentionCount"></span>
+        </div>
+        <ul id="attention" class="feed"></ul>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Activity</h3>
+          <span class="panel-count" id="activityCount"></span>
+        </div>
+        <ul id="activity" class="feed"></ul>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h3>This machine</h3>
+          <span class="panel-count" id="machineCount"></span>
+        </div>
+        <div id="machine" class="stats"></div>
+      </div>
+      <div class="panel wide">
+        <div class="panel-head">
+          <h3>Recently changed</h3>
+          <span class="panel-count" id="recentCount"></span>
+        </div>
+        <ul id="recent" class="feed"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">Local only. No telemetry, no cloud.</footer>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Open ports</h3>
+        <button id="modalClose" class="btn ghost">Close</button>
+      </div>
+      <div id="portsList" class="ports"></div>
+    </div>
+  </div>
+
+  <template id="card-tpl">
+    <article class="card">
+      <div class="card-head">
+        <div class="title-row">
+          <h2 class="name"></h2>
+          <span class="badge"></span>
+          <span class="badge pm" hidden></span>
+          <span class="badge wsl" hidden>WSL</span>
+        </div>
+        <div class="path"></div>
+      </div>
+      <div class="status-row">
+        <span class="pill"></span>
+        <span class="git"></span>
+      </div>
+      <div class="chips"></div>
+      <div class="actions">
+        <button class="btn run" data-action="run"></button>
+        <button class="btn fix" data-action="fix" hidden>Fix</button>
+        <button class="btn ghost" data-action="logs">Logs</button>
+        <button class="btn ghost clean" data-action="clean" hidden>Clean</button>
+        <a class="btn ghost open" target="_blank" rel="noreferrer" hidden>Open</a>
+      </div>
+      <pre class="logbox" hidden></pre>
+    </article>
+  </template>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
