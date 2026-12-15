@@ -254,8 +254,8 @@ git commit -m "0.2.0: local project dashboard with fix, ports, groups, WSL and s
 
 ## Screenshot captions
 
-- `dashboard.png` — all projects on one screen: stack, status, runtime warnings, secrets and disk
+- `screenshots/dashboard.png` — all projects on one screen: stack, status, runtime warnings, secrets and disk
   chips, bottom panels for attention, activity, machine and recent changes.
-- `running.png` — a Flask project started with one click, live logs and an Open button.
-- `ports.png` — every listening port with process, PID, owning project and a kill button.
-- `launched-app.png` — the app that Project Shelf started.
+- `screenshots/running.png` — a Flask project started with one click, live logs and an Open button.
+- `screenshots/ports.png` — every listening port with process, PID, owning project and a kill button.
+- `screenshots/launched-app.png` — the app that Project Shelf started.
