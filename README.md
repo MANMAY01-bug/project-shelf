@@ -16,7 +16,7 @@ things that break runs, fixes what it can, and starts any of them with one click
 │ ~/projects/storefront          │  │ ~/projects/scraper             │
 │ ● needs setup                  │  │ ● ready                        │
 │ DEPS missing  ENV missing      │  │ DEPS ok  ENV ok  PORT 8000     │
-│ NODE 18 ≠ 20.19.2  PORT 3000   │  │ PYTHON 3.12 ≠ 3.13  DISK 14 MB  │
+│ NODE 18 ≠ 20.19.2  PORT 3000   │  │ PYTHON 3.12 ≠ 3.13  DISK 14 MB │
 │ [ Run ] [ Fix ] [ Logs ]       │  │ [ Run ] [ Logs ] [ Clean ]     │
 └────────────────────────────────┘  └────────────────────────────────┘
 ```
